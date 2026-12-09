@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L8 5 L0 9 z" fill="#e11d48"/>
+    </marker>
+    <style>
+      .f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="430" rx="18" fill="url(#bg)" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="460" y="34" text-anchor="middle" class="f" font-size="16" font-weight="700" fill="#0f172a">安全架构：六层防误删闸门 + 反悔自动回滚闭环</text>
+
+  <!-- LEFT PANEL: 6 SAFETY GATES -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="54" width="490" height="352" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  </g>
+  <text x="48" y="82" class="f" font-size="14" font-weight="700" fill="#0f172a">🛡️ 六道防误删安全网（短路保护）</text>
+
+  <g transform="translate(46, 98)">
+    <!-- Gate 1 -->
+    <rect x="0" y="0" width="454" height="42" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <circle cx="22" cy="21" r="11" fill="#059669"/>
+    <text x="22" y="25" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#ffffff">1</text>
+    <text x="42" y="18" class="f" font-size="12.5" font-weight="700" fill="#065f46">硬白名单 G1（永不碰）</text>
+    <text x="42" y="34" class="f" font-size="11" fill="#047857">工作区外 · 项目目录 · Git 已提交 · 凭据(.env/key) · 云占位桩 · _keep.txt</text>
+
+    <!-- Gate 2 -->
+    <rect x="0" y="50" width="454" height="42" rx="9" fill="#f0f9ff" stroke="#bae6fd"/>
+    <circle cx="22" cy="71" r="11" fill="#0284c7"/>
+    <text x="22" y="75" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#ffffff">2</text>
+    <text x="42" y="68" class="f" font-size="12.5" font-weight="700" fill="#0c4a6e">引用与交付保护</text>
+    <text x="42" y="84" class="f" font-size="11" fill="#0369a1">存量文件被读永久保护 · 跨会话被读保护 7 天 · settle_deliver 永久保留</text>
+
+    <!-- Gate 3 -->
+    <rect x="0" y="100" width="454" height="42" rx="9" fill="#fffbeb" stroke="#fde68a"/>
+    <circle cx="22" cy="121" r="11" fill="#d97706"/>
+    <text x="22" y="125" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#ffffff">3</text>
+    <text x="42" y="118" class="f" font-size="12.5" font-weight="700" fill="#78350f">会话模式与缓冲窗口</text>
+    <text x="42" y="134" class="f" font-size="11" fill="#b45309">迭代/置顶长保护(48h~7d) · 作业 2h 缓冲 · 归档 30m 反悔窗</text>
+
+    <!-- Gate 4 -->
+    <rect x="0" y="150" width="454" height="42" rx="9" fill="#eef2ff" stroke="#c7d2fe"/>
+    <circle cx="22" cy="171" r="11" fill="#4f46e5"/>
+    <text x="22" y="175" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#ffffff">4</text>
+    <text x="42" y="168" class="f" font-size="12.5" font-weight="700" fill="#312e81">落地前快照复验 + 契约熔断</text>
+    <text x="42" y="184" class="f" font-size="11" fill="#4338ca">移动前再核 size/mtime（有改动即跳过）；宿主事件结构变化立即停手</text>
+
+    <!-- Gate 5 -->
+    <rect x="0" y="200" width="454" height="42" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="22" cy="221" r="11" fill="#475569"/>
+    <text x="22" y="225" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#ffffff">5</text>
+    <text x="42" y="218" class="f" font-size="12.5" font-weight="700" fill="#1e293b">只移不直接删（带 SHA-256 清单）</text>
+    <text x="42" y="234" class="f" font-size="11" fill="#475569">增量写 manifest.jsonl · 同名改 ~1 不覆盖 · 保留期内一键原样还原</text>
+
+    <!-- Gate 6 -->
+    <rect x="0" y="250" width="454" height="42" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+    <circle cx="22" cy="271" r="11" fill="#334155"/>
+    <text x="22" y="275" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#ffffff">6</text>
+    <text x="42" y="268" class="f" font-size="12.5" font-weight="700" fill="#1e293b">两阶段校验真删</text>
+    <text x="42" y="284" class="f" font-size="11" fill="#475569">满 7/30 天先标 .expired，下轮核 SHA-256 与路径围栏无误后才真删</text>
+  </g>
+
+  <!-- RIGHT PANEL: REGRET AUTO-ROLLBACK -->
+  <g filter="url(#shadow)">
+    <rect x="536" y="54" width="356" height="352" rx="14" fill="#ffffff" stroke="#fecdd3" stroke-width="1.2"/>
+  </g>
+  <text x="556" y="82" class="f" font-size="14" font-weight="700" fill="#9f1239">↩ 反悔自动回滚（机制自纠错）</text>
+  <text x="556" y="101" class="f" font-size="11.5" fill="#64748b">万一移走的文件后来又被需要，系统自动搬回：</text>
+
+  <!-- Vertical timeline line -->
+  <line x1="576" y1="138" x2="576" y2="338" stroke="#fda4af" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Step 1 -->
+  <circle cx="576" cy="138" r="13" fill="#e2e8f0" stroke="#ffffff" stroke-width="2"/>
+  <text x="576" y="142" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#334155">1</text>
+  <rect x="600" y="118" width="274" height="44" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="614" y="137" class="f" font-size="12" font-weight="700" fill="#1e293b">过期过程件已移入回收区</text>
+  <text x="614" y="153" class="f" font-size="11" fill="#64748b">原路径与校验和记录在 manifest.json</text>
+
+  <!-- Step 2 -->
+  <circle cx="576" cy="204" r="13" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+  <text x="576" y="208" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+  <rect x="600" y="184" width="274" height="44" rx="9" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="614" y="203" class="f" font-size="12" font-weight="700" fill="#92400e">后续会话再次尝试读取该路径</text>
+  <text x="614" y="219" class="f" font-size="11" fill="#b45309">台账捕获 read，晚于提案时间</text>
+
+  <!-- Step 3 -->
+  <circle cx="576" cy="270" r="13" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+  <text x="576" y="274" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
+  <rect x="600" y="250" width="274" height="44" rx="9" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="614" y="269" class="f" font-size="12" font-weight="700" fill="#9f1239">触发反悔告警（regret &gt; 0）</text>
+  <text x="614" y="285" class="f" font-size="11" fill="#be123c">判定疑似误搬，回滚优先于回收门</text>
+
+  <!-- Step 4 -->
+  <circle cx="576" cy="338" r="13" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+  <text x="576" y="342" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#ffffff">4</text>
+  <rect x="600" y="316" width="274" height="52" rx="9" fill="#ecfdf5" stroke="#86efac" stroke-width="1.2"/>
+  <text x="614" y="336" class="f" font-size="12" font-weight="700" fill="#065f46">自动按文件搬回原位 + 暂停清理</text>
+  <text x="614" y="354" class="f" font-size="11" fill="#047857">不覆盖已有同名文件，并立刻提示排查</text>
+
+  <text x="714" y="392" text-anchor="middle" class="f" font-size="11" fill="#94a3b8">回滚完成后可经 settle_audit 确认并恢复自动运行</text>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="roseHead" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#ffe4e6"/>
+    </linearGradient>
+    <linearGradient id="tealHead" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="920" height="390" rx="18" fill="url(#bg)" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Top Header -->
+  <text x="460" y="34" text-anchor="middle" class="f" font-size="16" font-weight="700" fill="#0f172a">一目了然：启用 settle-ledger 前后对比</text>
+
+  <!-- LEFT CARD: BEFORE -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="54" width="380" height="310" rx="14" fill="#ffffff" stroke="#fecdd3" stroke-width="1.2"/>
+    <path d="M28 68 Q28 54 42 54 L394 54 Q408 54 408 68 L408 98 L28 98 Z" fill="url(#roseHead)"/>
+    <line x1="28" y1="98" x2="408" y2="98" stroke="#fecdd3" stroke-width="1"/>
+  </g>
+  <circle cx="48" cy="76" r="5" fill="#fb7185"/>
+  <circle cx="64" cy="76" r="5" fill="#fda4af"/>
+  <text x="80" y="81" class="f" font-size="13.5" font-weight="700" fill="#9f1239">使用前 · 过程垃圾堆满工作区</text>
+
+  <text x="46" y="122" class="mono" font-size="12.5" font-weight="600" fill="#475569">📁 default-workspace/</text>
+
+  <!-- Before rows -->
+  <g transform="translate(46, 134)">
+    <!-- Row 1: report.md -->
+    <rect x="0" y="0" width="344" height="32" rx="7" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="12" y="21" class="mono" font-size="12.5" fill="#166534">📄 report.md</text>
+    <rect x="262" y="6" width="72" height="20" rx="10" fill="#dcfce7"/>
+    <text x="298" y="20" text-anchor="middle" class="f" font-size="11" font-weight="600" fill="#15803d">最终交付物</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="40" width="344" height="32" rx="7" fill="#fff1f2" stroke="#fecdd3"/>
+    <text x="12" y="61" class="mono" font-size="12.5" fill="#9f1239">📜 probe-1.mjs</text>
+    <rect x="248" y="46" width="86" height="20" rx="10" fill="#ffe4e6"/>
+    <text x="291" y="60" text-anchor="middle" class="f" font-size="11" fill="#be123c">一次性探路脚本</text>
+
+    <!-- Row 3 -->
+    <rect x="0" y="80" width="344" height="32" rx="7" fill="#fff1f2" stroke="#fecdd3"/>
+    <text x="12" y="101" class="mono" font-size="12.5" fill="#9f1239">📦 raw-dump.json</text>
+    <rect x="256" y="86" width="78" height="20" rx="10" fill="#ffe4e6"/>
+    <text x="295" y="100" text-anchor="middle" class="f" font-size="11" fill="#be123c">中间缓存数据</text>
+
+    <!-- Row 4 -->
+    <rect x="0" y="120" width="344" height="32" rx="7" fill="#fff1f2" stroke="#fecdd3"/>
+    <text x="12" y="141" class="mono" font-size="12.5" fill="#9f1239">🖼️ step1.png / step2.png</text>
+    <rect x="268" y="126" width="66" height="20" rx="10" fill="#ffe4e6"/>
+    <text x="301" y="140" text-anchor="middle" class="f" font-size="11" fill="#be123c">验证截图</text>
+
+    <!-- Row 5 -->
+    <rect x="0" y="160" width="344" height="32" rx="7" fill="#fef3c7" stroke="#fde68a"/>
+    <text x="12" y="181" class="mono" font-size="12.5" fill="#92400e">🗑️ _trash/ (占空间又碍眼)</text>
+    <rect x="268" y="166" width="66" height="20" rx="10" fill="#fde68a"/>
+    <text x="301" y="180" text-anchor="middle" class="f" font-size="11" fill="#92400e">留在原地</text>
+  </g>
+  <text x="218" y="348" text-anchor="middle" class="f" font-size="11.5" fill="#94a3b8">成果与过程件混在一起 · 手动删怕误删项目</text>
+
+  <!-- CENTER TRANSITION -->
+  <g transform="translate(422, 166)">
+    <rect x="0" y="0" width="76" height="58" rx="12" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/>
+    <text x="38" y="24" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#4338ca">0 交互</text>
+    <text x="38" y="42" text-anchor="middle" class="f" font-size="11" fill="#6366f1">后台自动</text>
+    <line x1="12" y1="74" x2="58" y2="74" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+    <path d="M51 67 L62 74 L51 81" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- RIGHT TOP CARD: AFTER WORKSPACE -->
+  <g filter="url(#shadow)">
+    <rect x="512" y="54" width="380" height="196" rx="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+    <path d="M512 68 Q512 54 526 54 L878 54 Q892 54 892 68 L892 98 L512 98 Z" fill="url(#tealHead)"/>
+    <line x1="512" y1="98" x2="892" y2="98" stroke="#a7f3d0" stroke-width="1"/>
+  </g>
+  <circle cx="532" cy="76" r="5" fill="#10b981"/>
+  <circle cx="548" cy="76" r="5" fill="#6ee7b7"/>
+  <text x="564" y="81" class="f" font-size="13.5" font-weight="700" fill="#065f46">使用后 · 工作区肉眼彻底干净</text>
+
+  <text x="530" y="122" class="mono" font-size="12.5" font-weight="600" fill="#475569">📁 default-workspace/</text>
+  <g transform="translate(530, 134)">
+    <rect x="0" y="0" width="344" height="36" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+    <text x="12" y="23" class="mono" font-size="13" font-weight="600" fill="#166534">📄 report.md</text>
+    <rect x="242" y="8" width="92" height="20" rx="10" fill="#bbf7d0"/>
+    <text x="288" y="22" text-anchor="middle" class="f" font-size="11" font-weight="600" fill="#14532d">干净完好保留</text>
+
+    <rect x="0" y="46" width="344" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+    <text x="12" y="67" class="mono" font-size="12" fill="#475569">📁 .dsh-scratch/session-active/</text>
+    <text x="12" y="86" class="f" font-size="11" fill="#64748b">仅留活跃 / 迭代会话 · 作业 2h 或归档 30m 自动清走并删空目录</text>
+  </g>
+
+  <!-- RIGHT BOTTOM CARD: EXTERNAL TRASH -->
+  <g filter="url(#shadow)">
+    <rect x="512" y="264" width="380" height="100" rx="14" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  </g>
+  <rect x="528" y="278" width="96" height="22" rx="11" fill="#e0e7ff"/>
+  <text x="576" y="293" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#3730a3">外部暂存回收区</text>
+  <text x="634" y="293" class="mono" font-size="12" font-weight="600" fill="#334155">~/.dsh/settle/trash/</text>
+  <text x="528" y="320" class="f" font-size="12" fill="#475569">• 移出工作区，工作区里不再出现 <tspan class="mono" fill="#1e293b">_trash/</tspan></text>
+  <text x="528" y="342" class="f" font-size="12" fill="#475569">• 保留 7~30 天随时一键还原，到期校验 SHA-256 静默真删</text>
+</svg>

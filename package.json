@@ -1,0 +1,75 @@
+{
+  "name": "settle-ledger",
+  "version": "0.5.2",
+  "private": false,
+  "description": "DSH plugin: task-boundary workspace residue settlement by ledger (records, never guesses).",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "attrs.mjs",
+    "ledger.mjs",
+    "plans.mjs",
+    "util.mjs",
+    "judge.mjs",
+    "planner.mjs",
+    "store.mjs",
+    "stats.mjs",
+    "settle-core.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "docs/DESIGN.md",
+    "docs/assets",
+    "OPS.md",
+    "test/bulk.mjs",
+    "test/v05.mjs"
+  ],
+  "scripts": {
+    "test": "node test/e2e.mjs",
+    "test:bulk": "node test/bulk.mjs",
+    "test:v05": "node test/v05.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-tools": ">=0.1.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "YUANHONGSHENG",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YUANHONGSHENG/dsh-settle-ledger.git"
+  },
+  "homepage": "https://github.com/YUANHONGSHENG/dsh-settle-ledger#readme",
+  "bugs": {
+    "url": "https://github.com/YUANHONGSHENG/dsh-settle-ledger/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "workspace-cleanup",
+    "ai-agent"
+  ],
+  "license": "MIT"
+}

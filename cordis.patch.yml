@@ -1,0 +1,45 @@
+# settle-ledger bundle patch (v0.5.0)
+#
+# 只声明自己这一条 insert。用户层的 cordis.patch.yml 不要再写一遍
+# （重复 insert 会 already queued）。
+#
+# 0.5.0 全程无感清理口径：
+#   · 源头隔离：每个会话的临时脚本/中间过程件引导写到 <workspace>/.dsh-scratch/<sessionId>/。
+#   · 作业态 vs 迭代态（全自动推断）：
+#       - 迭代态（反复编辑同一文件 / 涉及项目目录或 git / 置顶会话 / 中断未完成）：
+#         保持长冷却（48h~7d）与引用保护，防止迭代回退时丢中间产物。
+#       - 作业态（task1→taskn 单向流水线正常收尾）：
+#         会话空闲 2 小时后自动移出工作区并删空临时目录。
+#   · 归档语义（重要）：
+#       - 在 DSH 中「归档会话」= 确认该会话已完成、希望清理干净；
+#       - 为防误归档，留 30 分钟缓冲窗口（期间取消归档立刻中止清理），到期自动移出工作区。
+#   · 彻底清理与兜底（0 弹窗、0 手动确认）：
+#       - 回收暂存区位于工作区外（~/.dsh/settle/trash/），工作区肉眼彻底干净；
+#       - 临时目录/归档批次保留 7 天后后台静默真删，兜底通路保留 30 天后静默真删；
+#       - 保留期内随时可用 settle_restore 一键还原。
+# 想先观察：把 dryRun 改回 true，重启即可。
+
+- insert:
+    - id: settle-ledger
+      name: settle-ledger
+      config:
+        enabled: true
+        dryRun: false
+        autoApply: true
+        enableSessionModes: true
+        batchIdleHours: 2
+        archiveGraceMinutes: 30
+        scratchDir: ".dsh-scratch"
+        injectScratchPrompt: true
+        quietNote: true
+        trashDir: "external"
+        scratchRetentionDays: 7
+        trashRetentionDays: 30
+        sweepIntervalMinutes: 15
+        cooldownHours: 2
+        sessionIdleHours: 6
+        autoMoveHours: 48
+        bulkAgeHours: 12
+        g3AutoHours: 168
+        readGraceHours: 168
+        approveMinBytes: 33554432
