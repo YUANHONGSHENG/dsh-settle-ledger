@@ -87,9 +87,15 @@
 
 ### 安装
 
+- **方式一（推荐 · 插件市场一键安装）**：打开 DSH → **Plugin Market（`dshmarket`）** → 搜索 `dsh-settle-ledger` 点击安装。
+- **方式二（命令行从 npm 秒装）**：
+
 ```powershell
-# 从 GitHub 一键安装
-dsh plugin --profile web add github:YUANHONGSHENG/dsh-settle-ledger
+# 从 npm 安装（推荐，速度快）
+dsh plugin --profile web add settle-ledger
+
+# 或从 GitHub 安装
+# dsh plugin --profile web add github:YUANHONGSHENG/dsh-settle-ledger
 
 # 确认配置已加载
 dsh --profile web --dump-config | Select-String settle-ledger
@@ -167,7 +173,7 @@ dsh --profile web --dump-config | Select-String settle-ledger
 - [x] 台账自动安全压缩与大台账性能防卡顿（4.25 MB 台账单次计划 ~0.26 秒）
 - [ ] 抽离核心为独立引擎，提供 Claude Code / Cursor Hooks 适配器
 - [ ] macOS / Linux 实测
-- [ ] 发布 npm 与 DSH 插件市场
+- [x] 发布 npm 与 DSH 插件市场（[`settle-ledger`](https://www.npmjs.com/package/settle-ledger) · [awesome-dsh-plugin](https://awesome-dsh-plugin.com/p/YUANHONGSHENG/dsh-settle-ledger/)）
 
 ---
 

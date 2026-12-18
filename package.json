@@ -60,7 +60,7 @@
   "author": "YUANHONGSHENG",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YUANHONGSHENG/dsh-settle-ledger.git"
+    "url": "git+https://github.com/YUANHONGSHENG/dsh-settle-ledger.git"
   },
   "homepage": "https://github.com/YUANHONGSHENG/dsh-settle-ledger#readme",
   "bugs": {
