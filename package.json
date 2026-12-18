@@ -3,6 +3,7 @@
   "version": "0.5.2",
   "private": false,
   "description": "DSH plugin: task-boundary workspace residue settlement by ledger (records, never guesses).",
+  "icon": "assets/icon.png",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -23,6 +24,7 @@
     "cordis.patch.yml",
     "README.md",
     "LICENSE",
+    "assets/icon.png",
     "docs/DESIGN.md",
     "docs/assets",
     "OPS.md",

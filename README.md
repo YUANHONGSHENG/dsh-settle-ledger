@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.png" alt="settle-ledger 图标" width="96" />
+</p>
+
 # settle-ledger
 
 > **懂会话生命周期的 AI 工作区过程件自动清理插件。**
